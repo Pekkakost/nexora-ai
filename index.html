@@ -1,1 +1,981 @@
-ensimmäinen versio
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora AI — Älykäs tulevaisuus, tänään</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #04040f;
+      --bg2:      #080818;
+      --surface:  rgba(255,255,255,0.04);
+      --border:   rgba(255,255,255,0.08);
+      --indigo:   #6366f1;
+      --cyan:     #22d3ee;
+      --purple:   #a855f7;
+      --text:     #e2e8f0;
+      --muted:    #94a3b8;
+      --radius:   16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    section, nav, footer { position: relative; z-index: 1; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 68px;
+      transition: background .3s, border-color .3s;
+      z-index: 100;
+    }
+    nav.scrolled {
+      background: rgba(4,4,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--indigo), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -.5px;
+    }
+    .logo span { font-weight: 300; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      color: #fff !important;
+      padding: .45rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+    }
+    .glow-1 {
+      background: rgba(99,102,241,0.18);
+      top: -150px; left: -100px;
+    }
+    .glow-2 {
+      background: rgba(168,85,247,0.12);
+      bottom: -150px; right: -100px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(99,102,241,0.12);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: var(--indigo);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(1.4); }
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      margin-bottom: 1.2rem;
+    }
+    h1 .gradient {
+      background: linear-gradient(135deg, var(--cyan), var(--indigo), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      color: #fff;
+      padding: .8rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: .95rem;
+      transition: transform .2s, opacity .2s;
+      box-shadow: 0 0 30px rgba(99,102,241,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: .9; }
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: .8rem 2rem;
+      border-radius: 10px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: .95rem;
+      transition: background .2s, transform .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { color: var(--muted); font-size: .85rem; letter-spacing: .04em; }
+
+    /* Hero image area */
+    .hero-visual {
+      width: 100%;
+      max-width: 860px;
+      margin-top: 3.5rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .hero-visual-inner {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+    }
+    .vis-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .vis-card-title { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .6rem; }
+    .vis-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); margin-bottom: .4rem; overflow: hidden; }
+    .vis-bar-fill { height: 100%; border-radius: 99px; }
+    .vis-tag {
+      display: inline-block;
+      padding: .2rem .6rem;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 600;
+      margin: .15rem;
+    }
+    .hero-win { display: flex; align-items: center; justify-content: space-between; padding: .3rem 0; font-size: .78rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: .4rem; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 6vw; }
+    .section-label {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: .7rem;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--muted); max-width: 560px; line-height: 1.75; }
+
+    /* ── YRITYSKERTOMUS ── */
+    #yritys { background: var(--bg2); }
+    .yritys-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+    .yritys-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+    .yritys-text p strong { color: var(--text); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 1.5rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--indigo), transparent);
+    }
+    .tl-item { position: relative; margin-bottom: 2rem; }
+    .tl-dot {
+      position: absolute;
+      left: -1.6rem; top: .35rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--indigo);
+      box-shadow: 0 0 12px var(--indigo);
+    }
+    .tl-year {
+      font-size: .75rem;
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: .08em;
+      margin-bottom: .2rem;
+    }
+    .tl-title { font-weight: 600; margin-bottom: .2rem; }
+    .tl-desc { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+    /* Partner logos */
+    .partner-strip {
+      margin-top: 5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 3rem;
+    }
+    .partner-label { text-align: center; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+    .logos-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      align-items: center;
+    }
+    .logo-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .7rem 1.6rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--muted);
+      letter-spacing: -.01em;
+      transition: border-color .2s, color .2s;
+    }
+    .logo-pill:hover { border-color: var(--indigo); color: var(--text); }
+    .logo-pill .lc { color: var(--indigo); }
+    .logo-pill .lc2 { color: var(--cyan); }
+
+    /* ── HENKILÖKUNTA ── */
+    #henkilokunta {}
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color .2s, transform .2s;
+    }
+    .team-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-4px); }
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 auto 1rem;
+    }
+    .team-name { font-weight: 600; margin-bottom: .2rem; }
+    .team-title { font-size: .82rem; color: var(--cyan); font-weight: 500; margin-bottom: 1rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+    .skill-tag {
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.2);
+      color: var(--muted);
+      font-size: .72rem;
+      padding: .2rem .65rem;
+      border-radius: 6px;
+    }
+
+    /* ── TOIMINTA ── */
+    #toiminta { background: var(--bg2); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .service-card:hover { border-color: rgba(34,211,238,0.3); transform: translateY(-4px); }
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .service-title { font-weight: 700; font-size: 1.05rem; margin-bottom: .6rem; }
+    .service-desc { color: var(--muted); font-size: .88rem; line-height: 1.7; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .stag {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: .2rem .6rem;
+      border-radius: 6px;
+    }
+
+    /* ── YHTEYSHENKILÖ / CONTACT ── */
+    #contact {}
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    .contact-info h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .contact-row { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.2rem; }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail { font-size: .88rem; color: var(--muted); }
+    .contact-detail strong { display: block; color: var(--text); margin-bottom: .1rem; font-size: .9rem; }
+
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    label { font-size: .82rem; color: var(--muted); font-weight: 500; margin-bottom: .3rem; display: block; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      padding: .75rem 1rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus { border-color: var(--indigo); }
+    textarea { resize: vertical; min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      color: #fff;
+      border: none;
+      padding: .85rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: opacity .2s, transform .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-submit:hover { opacity: .85; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 3rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy { color: var(--muted); font-size: .82rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: var(--muted); font-size: .82rem; text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .yritys-grid, .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-visual-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="logo">Nexora<span>AI</span></div>
+  <ul class="nav-links">
+    <li><a href="#yritys">Yritys</a></li>
+    <li><a href="#henkilokunta">Henkilökunta</a></li>
+    <li><a href="#toiminta">Toiminta</a></li>
+    <li><a href="#contact" class="nav-cta">Ota yhteyttä</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+
+  <div class="badge">Suomi · AI-First · 2018–</div>
+
+  <h1>
+    Rakennamme<br />
+    <span class="gradient">älykkään huomisen</span><br />
+    yrityksellesi
+  </h1>
+
+  <p class="hero-sub">
+    Nexora AI on suomalainen ohjelmisto- ja tekoälytalo, joka auttaa yrityksiä
+    siirtymään agenttiseen AI-aikaan — nopeasti, turvallisesti ja mitattavasti.
+  </p>
+
+  <div class="btn-group">
+    <a href="#toiminta" class="btn-primary">Tutustu palveluihin</a>
+    <a href="#contact" class="btn-ghost">Varaa demo →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">140+</div>
+      <div class="stat-label">Valmistunutta projektia</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6 v</div>
+      <div class="stat-label">Kokemus AI-alalta</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Asiakastyytyväisyys</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Asiantuntijaa</div>
+    </div>
+  </div>
+
+  <!-- Decorative dashboard visual -->
+  <div class="hero-visual fade-up">
+    <div class="hero-visual-inner">
+      <!-- Card 1: AI accuracy -->
+      <div class="vis-card">
+        <div class="vis-card-title">Malli: GPT-NX v4</div>
+        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.8rem;">Tuotannossa · 14 ms latenssi</div>
+        <div class="vis-bar"><div class="vis-bar-fill" style="width:94%;background:linear-gradient(90deg,#6366f1,#22d3ee)"></div></div>
+        <div style="font-size:.72rem;color:var(--muted);">Tarkkuus 94.2%</div>
+        <div style="margin-top:.8rem;">
+          <span class="vis-tag" style="background:rgba(99,102,241,0.15);color:#a5b4fc;">NLP</span>
+          <span class="vis-tag" style="background:rgba(34,211,238,0.12);color:#67e8f9;">RAG</span>
+          <span class="vis-tag" style="background:rgba(168,85,247,0.12);color:#d8b4fe;">Agentit</span>
+        </div>
+      </div>
+      <!-- Card 2: Active projects -->
+      <div class="vis-card">
+        <div class="vis-card-title">Aktiiviset projektit</div>
+        <div class="hero-win"><span><span class="dot" style="background:#22d3ee"></span>FinanceBot 2.0</span><span style="color:#22d3ee;font-size:.75rem;">●&nbsp;Live</span></div>
+        <div class="hero-win"><span><span class="dot" style="background:#6366f1"></span>LogiSense AI</span><span style="color:#6366f1;font-size:.75rem;">Dev</span></div>
+        <div class="hero-win"><span><span class="dot" style="background:#a855f7"></span>MedAssist GPT</span><span style="color:#a855f7;font-size:.75rem;">QA</span></div>
+        <div class="hero-win"><span><span class="dot" style="background:#f59e0b"></span>CityAgent</span><span style="color:#f59e0b;font-size:.75rem;">Plan</span></div>
+      </div>
+      <!-- Card 3: Infra -->
+      <div class="vis-card">
+        <div class="vis-card-title">Infrastruktuuri</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:.6rem;">Palvelinkapasiteetti</div>
+        <div class="vis-bar"><div class="vis-bar-fill" style="width:72%;background:linear-gradient(90deg,#a855f7,#6366f1)"></div></div>
+        <div style="font-size:.7rem;color:var(--muted);margin-bottom:.8rem;">CPU 72% · 12 GPU-noodia</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:.4rem;">Saatavuus (30 pv)</div>
+        <div class="vis-bar"><div class="vis-bar-fill" style="width:99.9%;background:linear-gradient(90deg,#22d3ee,#6366f1)"></div></div>
+        <div style="font-size:.7rem;color:#22d3ee;">99.9% SLA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── YRITYSKERTOMUS ── -->
+<section id="yritys">
+  <div class="section-label">Yrityskertomus</div>
+  <h2>Kuusi vuotta älykkään<br />teknologian edelläkävijyyttä</h2>
+
+  <div class="yritys-grid">
+    <div class="yritys-text fade-up">
+      <p>
+        <strong>Nexora AI perustettiin vuonna 2018</strong> Helsingissä tiimin toimesta,
+        joka halusi rakentaa AI:n sovelluksia, jotka todella toimivat tuotannossa —
+        ei pelkästään demoissa. Lähtökohtana oli yksinkertainen havainto: suomalaisilla
+        yrityksillä on ensiluokkainen data ja prosessit, mutta AI-osaaminen puuttuu.
+      </p>
+      <p>
+        Ensimmäisinä vuosina rakensimme ennustemalleja logistiikkaan ja rahoitusalalle.
+        Pandemia-aikana 2020–2021 laajensimme terveydenhuollon diagnostiikka-AI:hin
+        yhteistyössä sairaanhoitopiirien kanssa.
+      </p>
+      <p>
+        Vuodesta 2023 olemme erikoistuneet <strong>generatiiviseen AI:hin ja
+        agenttisiin järjestelmiin</strong> — autonomisiin ohjelmistoagentteihin,
+        jotka kykenevät suorittamaan monivaiheisia liiketoimintaprosesseja
+        itsenäisesti. Tämä on tekoälyn seuraava aalto, ja Nexora on siinä mukana
+        ensimmäisten joukossa.
+      </p>
+    </div>
+
+    <div class="fade-up">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2018</div>
+          <div class="tl-title">Perustaminen &amp; ensimmäinen projekti</div>
+          <div class="tl-desc">OP Ryhmälle toteutettu luottoriskimalli vähensi manuaalista työtä 60%.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2019</div>
+          <div class="tl-title">Logistiikka-AI — Nordic Retail Group</div>
+          <div class="tl-desc">Reaaliaikainen reitinoptimointijärjestelmä 1 200 ajoneuvolle. Polttoainesäästö 18%.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2020–2021</div>
+          <div class="tl-title">Terveydenhuollon diagnostiikka-alusta</div>
+          <div class="tl-desc">Kuvantamis-AI HUS-Diagnostiikalle — kliiniset tulokset julkaistu Lancetissa.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2022</div>
+          <div class="tl-title">Enterprise Chatbot Platform</div>
+          <div class="tl-desc">Skaalautuva alusta 50+ organisaatiolle. 4 M+ asiakaskohtaamista/kk.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023</div>
+          <div class="tl-title">Generatiivinen AI &amp; RAG-järjestelmät</div>
+          <div class="tl-desc">Ensimmäiset tuotantolaatuiset GPT-4 -pohjaiset sovellukset Pohjoismaissa.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024–</div>
+          <div class="tl-title">Agenttinen AI — uusi aikakausi</div>
+          <div class="tl-desc">Autonomiset liiketoiminta-agentit, joissa AI hoitaa kokonaisia prosesseja ihmisen puolesta.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partners -->
+  <div class="partner-strip fade-up">
+    <div class="partner-label">Luotetut teknologiakumppanit &amp; yhteistyöorganisaatiot</div>
+    <div class="logos-grid">
+      <div class="logo-pill"><span class="lc">●</span> Business Finland</div>
+      <div class="logo-pill">Aalto<span class="lc2">Works</span></div>
+      <div class="logo-pill"><span class="lc">▲</span> AWS Partner</div>
+      <div class="logo-pill">Azure <span class="lc">OpenAI</span></div>
+      <div class="logo-pill">Google <span class="lc2">Cloud</span></div>
+      <div class="logo-pill"><span class="lc">●</span> NVIDIA Inception</div>
+      <div class="logo-pill">HUS <span class="lc2">Diagnostiikka</span></div>
+      <div class="logo-pill">Suomen <span class="lc">AI</span>-foorumi</div>
+      <div class="logo-pill"><span class="lc2">◆</span> Tekes Alumni</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HENKILÖKUNTA ── -->
+<section id="henkilokunta">
+  <div class="section-label">Henkilökunta</div>
+  <h2>Huippuosaajat yhdessä</h2>
+  <p class="section-desc">Tiimimme koostuu tekoälyn, ohjelmistokehityksen ja liiketoiminta-analyysin veteraaneista. Yhteinen intohimo: AI, joka oikeasti toimii.</p>
+
+  <div class="team-grid">
+
+    <div class="team-card fade-up">
+      <div class="avatar" style="background:linear-gradient(135deg,#6366f1,#a855f7)">MV</div>
+      <div class="team-name">Mikael Virtanen</div>
+      <div class="team-title">CEO · AI-strategi</div>
+      <div class="skills">
+        <span class="skill-tag">AI-strategia</span>
+        <span class="skill-tag">Skaalautuvuus</span>
+        <span class="skill-tag">Hallitus</span>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="avatar" style="background:linear-gradient(135deg,#22d3ee,#6366f1)">AM</div>
+      <div class="team-name">Aino Mäkinen</div>
+      <div class="team-title">CTO · ML-arkkitehti</div>
+      <div class="skills">
+        <span class="skill-tag">LLM Fine-tuning</span>
+        <span class="skill-tag">MLOps</span>
+        <span class="skill-tag">PyTorch</span>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="avatar" style="background:linear-gradient(135deg,#a855f7,#ec4899)">JL</div>
+      <div class="team-name">Jarkko Leinonen</div>
+      <div class="team-title">Lead Dev · Cloud-arkkitehtuuri</div>
+      <div class="skills">
+        <span class="skill-tag">AWS / GCP</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">Rust / Go</span>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">SK</div>
+      <div class="team-name">Sanna Korhonen</div>
+      <div class="team-title">Head of Design · AI-UX</div>
+      <div class="skills">
+        <span class="skill-tag">AI-käyttöliittymät</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Käyttäjätutkimus</span>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="avatar" style="background:linear-gradient(135deg,#10b981,#22d3ee)">OP</div>
+      <div class="team-name">Otto Paavola</div>
+      <div class="team-title">Lead Data Scientist · NLP</div>
+      <div class="skills">
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">Agentit</span>
+        <span class="skill-tag">Python / SQL</span>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="avatar" style="background:linear-gradient(135deg,#6366f1,#22d3ee)">LH</div>
+      <div class="team-name">Leena Hakkarainen</div>
+      <div class="team-title">Head of Delivery · PMO</div>
+      <div class="skills">
+        <span class="skill-tag">Projektinjohto</span>
+        <span class="skill-tag">SAFe Agile</span>
+        <span class="skill-tag">Asiakasvastuu</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TOIMINTA ── -->
+<section id="toiminta">
+  <div class="section-label">Toiminta</div>
+  <h2>Mitä rakennamme</h2>
+  <p class="section-desc">Nexora on erikoistunut yritysten AI-transformaatioon — tuotantotasoisiin järjestelmiin, ei prototyypeihin.</p>
+
+  <div class="services-grid">
+
+    <div class="service-card fade-up">
+      <div class="service-icon" style="background:rgba(99,102,241,0.12)">🤖</div>
+      <div class="service-title">Agenttiset AI-järjestelmät</div>
+      <div class="service-desc">Autonomiset AI-agentit, jotka hoitavat monivaiheisia liiketoimintaprosesseja — asiakaspalvelusta tilausten käsittelyyn — ilman jatkuvaa ihmisen ohjausta.</div>
+      <div class="service-tags">
+        <span class="stag" style="background:rgba(99,102,241,0.1);color:#a5b4fc;">LangGraph</span>
+        <span class="stag" style="background:rgba(99,102,241,0.1);color:#a5b4fc;">Claude API</span>
+        <span class="stag" style="background:rgba(99,102,241,0.1);color:#a5b4fc;">OpenAI</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon" style="background:rgba(34,211,238,0.1)">🔍</div>
+      <div class="service-title">RAG &amp; yrityshaut</div>
+      <div class="service-desc">Älykkäät hakujärjestelmät, jotka yhdistävät suuret kielimallit omaan dataan. Asiantuntijatieto kaikkien saataville — turvallisesti ja hallitusti.</div>
+      <div class="service-tags">
+        <span class="stag" style="background:rgba(34,211,238,0.1);color:#67e8f9;">pgvector</span>
+        <span class="stag" style="background:rgba(34,211,238,0.1);color:#67e8f9;">Pinecone</span>
+        <span class="stag" style="background:rgba(34,211,238,0.1);color:#67e8f9;">Weaviate</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon" style="background:rgba(168,85,247,0.1)">📊</div>
+      <div class="service-title">ML-mallit &amp; ennusteet</div>
+      <div class="service-desc">Ennustemallit kaupan, logistiikan ja rahoituksen tarpeisiin. Räätälöity fine-tuning tai nollapistemallit — sen mukaan mikä sopii teille.</div>
+      <div class="service-tags">
+        <span class="stag" style="background:rgba(168,85,247,0.1);color:#d8b4fe;">PyTorch</span>
+        <span class="stag" style="background:rgba(168,85,247,0.1);color:#d8b4fe;">Scikit-learn</span>
+        <span class="stag" style="background:rgba(168,85,247,0.1);color:#d8b4fe;">MLflow</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon" style="background:rgba(16,185,129,0.1)">☁️</div>
+      <div class="service-title">AI-infrastruktuuri &amp; MLOps</div>
+      <div class="service-desc">Rakennamme skaalautuvat pilvi-infrastruktuurit, jotka pitävät mallinne tuotannossa — CI/CD AI-malleille, monitorointi ja versiointi mukaan lukien.</div>
+      <div class="service-tags">
+        <span class="stag" style="background:rgba(16,185,129,0.1);color:#6ee7b7;">Kubernetes</span>
+        <span class="stag" style="background:rgba(16,185,129,0.1);color:#6ee7b7;">AWS SageMaker</span>
+        <span class="stag" style="background:rgba(16,185,129,0.1);color:#6ee7b7;">Terraform</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon" style="background:rgba(245,158,11,0.1)">🔒</div>
+      <div class="service-title">Vastuullinen AI &amp; auditointi</div>
+      <div class="service-desc">AI-järjestelmien eettinen arviointi, riskianalyysi ja EU AI Act -vaatimustenmukaisuus. Autamme varmistamaan, että AI toimii oikeudenmukaisesti ja läpinäkyvästi.</div>
+      <div class="service-tags">
+        <span class="stag" style="background:rgba(245,158,11,0.1);color:#fcd34d;">EU AI Act</span>
+        <span class="stag" style="background:rgba(245,158,11,0.1);color:#fcd34d;">ISO/IEC 42001</span>
+        <span class="stag" style="background:rgba(245,158,11,0.1);color:#fcd34d;">Bias-analyysi</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon" style="background:rgba(99,102,241,0.12)">🎓</div>
+      <div class="service-title">AI-koulutus &amp; muutosjohtaminen</div>
+      <div class="service-desc">Valmennamme tiimisi käyttämään AI-työkaluja tehokkaasti. Prompt engineering -koulutuksesta aina ML-kursseille senior kehittäjille.</div>
+      <div class="service-tags">
+        <span class="stag" style="background:rgba(99,102,241,0.1);color:#a5b4fc;">Workshopit</span>
+        <span class="stag" style="background:rgba(99,102,241,0.1);color:#a5b4fc;">E-learning</span>
+        <span class="stag" style="background:rgba(99,102,241,0.1);color:#a5b4fc;">Sertifioinnit</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" style="background:var(--bg2)">
+  <div class="section-label">Yhteystiedot</div>
+  <h2>Aloitetaan yhdessä</h2>
+  <p class="section-desc">Kerro meille projektistasi. Vastaamme 1 arkipäivän sisällä — ilman myyntipuhetta, suoraan asiaan.</p>
+
+  <div class="contact-wrap">
+    <div class="contact-info fade-up">
+      <h3>Nexora AI Oy</h3>
+
+      <div class="contact-row">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <strong>Toimisto</strong>
+          Mikonkatu 15 A, 6. krs<br />00100 Helsinki, Suomi
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📧</div>
+        <div class="contact-detail">
+          <strong>Sähköposti</strong>
+          hello@nexora.ai
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <strong>Puhelin</strong>
+          +358 9 8765 4321
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail">
+          <strong>Aukioloajat</strong>
+          Ma–Pe 8:00–17:00 (EET)
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;padding:1.5rem;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:12px;">
+        <div style="font-size:.82rem;color:var(--cyan);font-weight:600;margin-bottom:.5rem;">💡 AI-arviointi — ilmainen</div>
+        <div style="font-size:.85rem;color:var(--muted);line-height:1.65;">Tarjoamme maksuttoman 60 min AI-kypsyysarvioinnin, jossa kartoitamme yrityksenne parhaat AI-mahdollisuudet. Ei sitoumuksia.</div>
+      </div>
+    </div>
+
+    <form class="fade-up" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div>
+          <label for="fname">Etunimi *</label>
+          <input id="fname" type="text" placeholder="Matti" required />
+        </div>
+        <div>
+          <label for="lname">Sukunimi *</label>
+          <input id="lname" type="text" placeholder="Meikäläinen" required />
+        </div>
+      </div>
+      <div>
+        <label for="email">Sähköposti *</label>
+        <input id="email" type="email" placeholder="matti@yritys.fi" required />
+      </div>
+      <div>
+        <label for="company">Yritys</label>
+        <input id="company" type="text" placeholder="Yritys Oy" />
+      </div>
+      <div>
+        <label for="service">Mistä palvelusta olet kiinnostunut?</label>
+        <select id="service">
+          <option value="">Valitse...</option>
+          <option>Agenttiset AI-järjestelmät</option>
+          <option>RAG &amp; yrityshaut</option>
+          <option>ML-mallit &amp; ennusteet</option>
+          <option>AI-infrastruktuuri &amp; MLOps</option>
+          <option>Vastuullinen AI &amp; auditointi</option>
+          <option>AI-koulutus</option>
+          <option>Muu / Yleinen kysymys</option>
+        </select>
+      </div>
+      <div>
+        <label for="msg">Viesti *</label>
+        <textarea id="msg" placeholder="Kerro lyhyesti projektistasi tai kysymyksestäsi..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Lähetä viesti →</button>
+      <div id="form-thanks" style="display:none;text-align:center;color:var(--cyan);font-size:.9rem;padding:.5rem;">✓ Viesti lähetetty! Palaamme pian.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="logo" style="font-size:1.1rem;">Nexora<span>AI</span></div>
+  <div class="footer-copy">© 2024 Nexora AI Oy · Y-tunnus 3012345-6 · Helsinki</div>
+  <div class="footer-links">
+    <a href="#">Tietosuoja</a>
+    <a href="#">Käyttöehdot</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-thanks').style.display = 'block';
+    e.target.querySelector('button').style.display = 'none';
+    setTimeout(() => {
+      e.target.reset();
+      document.getElementById('form-thanks').style.display = 'none';
+      e.target.querySelector('button').style.display = 'block';
+    }, 4000);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
